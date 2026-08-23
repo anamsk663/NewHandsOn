@@ -3,6 +3,7 @@ import cors from "cors";
 import healthRouter from "./routes/health.routes.js";
 import productRouter from "./routes/product.routes.js";
 import categoryRouter from "./routes/category.routes.js";
+import authRouter from "./routes/auth.routes.js";
 
 const app = express();
 
@@ -11,6 +12,8 @@ app.use(express.json());
 
 app.use("/", healthRouter);
 app.use("/products", productRouter);
+
+app.use("/auth", authRouter);
 
 app.use("/categories", categoryRouter);
 export default app;
