@@ -5,12 +5,17 @@ import {
   updateCategory,
   deleteCategory,
 } from "../controllers/category.controller.js";
+import { authMiddleware } from "../middleware/auth.middleware.js";
+import { authorize } from "../middleware/authorize.middleware.js";
 
 const router = Router();
 
-router.post("/", createCategory);
+// Anyone can view categories.
 router.get("/", getCategories);
-router.put("/:id", updateCategory);
-router.delete("/:id", deleteCategory);
+
+// Only admins can manage categories.
+router.post("/", authMiddleware, authorize("admin"), createCategory);
+router.put("/:id", authMiddleware, authorize("admin"), updateCategory);
+router.delete("/:id", authMiddleware, authorize("admin"), deleteCategory);
 
 export default router;
