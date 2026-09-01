@@ -4,6 +4,7 @@ import healthRouter from "./routes/health.routes.js";
 import productRouter from "./routes/product.routes.js";
 import categoryRouter from "./routes/category.routes.js";
 import authRouter from "./routes/auth.routes.js";
+import cartRouter from "./routes/cart.routes.js";
 
 const app = express();
 
@@ -16,4 +17,5 @@ app.use("/products", productRouter);
 app.use("/auth", authRouter);
 
 app.use("/categories", categoryRouter);
+app.use("/cart", cartRouter);
 export default app;
