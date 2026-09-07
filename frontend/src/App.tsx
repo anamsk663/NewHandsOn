@@ -1,24 +1,49 @@
-import { useEffect, useState } from "react";
+import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
+import "./App.css";
+
+import Home from "./pages/Home";
+import Shop from "./pages/Shop";
+import ProductDetails from "./pages/ProductDetails";
 
 function App() {
-  const [message, setMessage] = useState("");
-
-  useEffect(() => {
-    fetch("http://localhost:5000")
-      .then((response) => response.json())
-      .then((data) => {
-        setMessage(data.message);
-      })
-      .catch((error) => {
-        console.error("Error connecting to backend:", error);
-      });
-  }, []);
-
   return (
-    <div>
-      <h1>Handson</h1>
-      <p>{message}</p>
-    </div>
+    <BrowserRouter>
+      {/* Navbar */}
+      <header className="navbar">
+        <div className="navbar-container">
+          <Link to="/" className="navbar-logo">
+            HandsOn
+          </Link>
+
+          <nav className="navbar-links">
+            <Link to="/">Home</Link>
+            <Link to="/shop">Shop</Link>
+            <Link to="/categories">Categories</Link>
+          </nav>
+
+          <div className="navbar-actions">
+            <button className="navbar-icon-button" aria-label="Search">
+              🔍
+            </button>
+
+            <button className="navbar-icon-button" aria-label="Cart">
+              🛒
+            </button>
+
+            <button className="navbar-login-button">
+              Login
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Pages */}
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/shop" element={<Shop />} />
+        <Route path="/products/:id" element={<ProductDetails />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
