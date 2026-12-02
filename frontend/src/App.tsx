@@ -4,6 +4,8 @@ import "./App.css";
 import Home from "./pages/Home";
 import Shop from "./pages/Shop";
 import ProductDetails from "./pages/ProductDetails";
+import Register from "./pages/Register";
+import Login from "./pages/Login";
 
 function App() {
   return (
@@ -30,9 +32,9 @@ function App() {
               🛒
             </button>
 
-            <button className="navbar-login-button">
+            <Link to="/login" className="navbar-login-button">
               Login
-            </button>
+            </Link>
           </div>
         </div>
       </header>
@@ -42,6 +44,8 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/shop" element={<Shop />} />
         <Route path="/products/:id" element={<ProductDetails />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/login" element={<Login />} />
       </Routes>
     </BrowserRouter>
   );

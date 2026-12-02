@@ -11,41 +11,12 @@ interface Product {
     name: string;
   };
   stock: number;
+  image: string;
 }
-import laundryHamper from "../assets/products/laundry-hamper.jpg";
-import glassStorageSet from "../assets/products/glass-storage-set.jpg";
-import glassTumblerStraw from "../assets/products/glass-tumbler-straw.jpg";
-import oilDispenserPair from "../assets/products/oil-dispenser-pair.jpg";
-import meshFruitBasket from "../assets/products/mesh-fruit-basket.jpg";
-import tissueBoxDiamond from "../assets/products/tissue-box-diamond.jpg";
-import smartDustbin from "../assets/products/smart-dustbin.jpg";
-import twoTierWireBasket from "../assets/products/two-tier-wire-basket.jpg";
-import heartNightLight from "../assets/products/heart-night-light.jpg";
-import foldableStudyTable from "../assets/products/foldable-study-table-pink.jpg";
-import foldableLaptopTable from "../assets/products/foldable-laptop-table-wood.jpg";
-import spaceStorageCart from "../assets/products/space-storage-cart.jpg";
-import fabricStorageBox from "../assets/products/fabric-storage-box.jpg";
-import wireRackCollection from "../assets/products/wire-rack-collection.jpg";
-import blackTierBasket from "../assets/products/black-tier-basket.jpg";
+ 
+import { productGalleries } from "../data/productAssets";
 
 
-const productImageMap: Record<string, string> = {
-  "laundry-hamper.jpg": laundryHamper,
-  "glass-storage-set.jpg": glassStorageSet,
-  "glass-tumbler-straw.jpg": glassTumblerStraw,
-  "oil-dispenser-pair.jpg": oilDispenserPair,
-  "mesh-fruit-basket.jpg": meshFruitBasket,
-  "tissue-box-diamond.jpg": tissueBoxDiamond,
-  "smart-dustbin.jpg": smartDustbin,
-  "two-tier-wire-basket.jpg": twoTierWireBasket,
-  "heart-night-light.jpg": heartNightLight,
-  "foldable-study-table-pink.jpg": foldableStudyTable,
-  "foldable-laptop-table-wood.jpg": foldableLaptopTable,
-  "space-storage-cart.jpg": spaceStorageCart,
-  "fabric-storage-box.jpg": fabricStorageBox,
-  "wire-rack-collection.jpg": wireRackCollection,
-  "black-tier-basket.jpg": blackTierBasket,
-};
 
 function Shop() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -62,7 +33,13 @@ function Shop() {
         return response.json();
       })
       .then((data) => {
-        setProducts(data.products ?? data);
+        const fetchedProducts: Product[] = data.products ?? data;
+
+        const productsWithImages = fetchedProducts.filter(
+          (product) => productGalleries[product.image]?.length > 0
+        );
+
+        setProducts(productsWithImages);
       })
       .catch((error) => {
         console.error(error);
@@ -103,7 +80,7 @@ function Shop() {
     >
       <div className="product-image">
         <img
-          src={productImageMap[product.image]}
+          src={productGalleries[product.image]?.[0]}
           alt={product.name}
         />
       </div>
