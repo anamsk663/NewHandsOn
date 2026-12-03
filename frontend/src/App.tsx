@@ -6,6 +6,7 @@ import Shop from "./pages/Shop";
 import ProductDetails from "./pages/ProductDetails";
 import Register from "./pages/Register";
 import Login from "./pages/Login";
+import Cart from "./pages/Cart";
 
 function App() {
   return (
@@ -28,9 +29,13 @@ function App() {
               🔍
             </button>
 
-            <button className="navbar-icon-button" aria-label="Cart">
+            <Link
+              to="/cart"
+              className="navbar-icon-button"
+              aria-label="Cart"
+            >
               🛒
-            </button>
+            </Link>
 
             <Link to="/login" className="navbar-login-button">
               Login
@@ -46,6 +51,7 @@ function App() {
         <Route path="/products/:id" element={<ProductDetails />} />
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/cart" element={<Cart />} />
       </Routes>
     </BrowserRouter>
   );

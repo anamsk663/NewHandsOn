@@ -25,6 +25,8 @@ function ProductDetails() {
   const [selectedImage, setSelectedImage] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [cartMessage, setCartMessage] = useState("");
+  const [addingToCart, setAddingToCart] = useState(false);
 
   useEffect(() => {
     if (!id) {
@@ -52,6 +54,51 @@ function ProductDetails() {
         setLoading(false);
       });
   }, [id]);
+
+  const handleAddToCart = async () => {
+  const token = localStorage.getItem("token");
+
+  if (!token) {
+    setCartMessage("Please log in to add items to your cart.");
+    return;
+  }
+
+  if (!id) return;
+
+  try {
+    setAddingToCart(true);
+    setCartMessage("");
+
+    const response = await fetch(
+      "http://127.0.0.1:5000/cart/items",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          productId: id,
+          quantity: 1,
+        }),
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Unable to add product to cart.");
+    }
+
+    setCartMessage(data.message || "Product added to cart!");
+  } catch (err) {
+    setCartMessage(
+      err instanceof Error ? err.message : "Something went wrong."
+    );
+  } finally {
+    setAddingToCart(false);
+  }
+};
 
   if (loading) {
     return <p className="shop-message">Loading product...</p>;
@@ -166,10 +213,21 @@ function ProductDetails() {
 
           <button
             className="product-details-cart-button"
-            disabled={product.stock === 0}
+            onClick={handleAddToCart}
+            disabled={product.stock === 0 || addingToCart}
           >
-            {product.stock > 0 ? "Add to Cart" : "Out of Stock"}
+            {product.stock === 0
+              ? "Out of Stock"
+              : addingToCart
+                ? "Adding..."
+                : "Add to Cart"}
           </button>
+
+{cartMessage && (
+  <p className="product-details-cart-message" role="status">
+    {cartMessage}
+  </p>
+)}
         </div>
       </section>
     </main>
